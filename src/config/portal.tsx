@@ -71,6 +71,16 @@ export const apps: AppItem[] = [
     color: "#34d399",
   },
   {
+    id: "auto-dev-fe",
+    name: "auto-dev-fe 文档",
+    description: "多 Agent 通用的前端自动化开发套件：CLI、MCP Server 与 Skills 文档站。",
+    url: "https://web.jianghong.site/app/auto-dev-fe/",
+    category: "tools",
+    tags: ["文档", "ADF", "CLI", "MCP", "知识库"],
+    icon: "🧭",
+    color: "#8b5cf6",
+  },
+  {
     id: "lets-eat",
     name: "今天吃什么",
     description: "选择困难症的救星，随机转盘决定今天吃啥。",
