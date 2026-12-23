@@ -32,7 +32,6 @@ export const categories: Category[] = [
   { id: "site", name: "我的站点", icon: "globe", color: "#38bdf8" },
   { id: "tools", name: "效率工具", icon: "sparkles", color: "#a78bfa" },
   { id: "life", name: "生活娱乐", icon: "palette", color: "#fb7185" },
-  { id: "infra", name: "基础设施", icon: "server", color: "#22d3ee" },
 ];
 
 export const apps: AppItem[] = [
@@ -94,7 +93,7 @@ export const apps: AppItem[] = [
   },
   {
     id: "poster",
-    name: "香港保险智能海报",
+    name: "智能海报",
     description: "一键生成香港保险宣传海报，运营物料自动排版。",
     url: "https://poster.jianghong.site",
     category: "tools",
@@ -102,61 +101,20 @@ export const apps: AppItem[] = [
     icon: "🎨",
     color: "#c026d3",
   },
-
-  // ── 基础设施（公网） ────────────────────────────────────────
-  {
-    id: "vaultwarden",
-    name: "Vaultwarden · 密码库",
-    description: "自托管 Bitwarden 服务端，所有账号密码安全存放。",
-    url: "https://vaultwarden.jianghong.site",
-    category: "infra",
-    tags: ["密码", "密码管理", "vaultwarden", "bitwarden"],
-    icon: "🔐",
-    color: "#0ea5e9",
-  },
-  {
-    id: "auth",
-    name: "Authelia · 认证中心",
-    description: "统一登录认证入口，管理内部服务访问权限。",
-    url: "https://auth.jianghong.site",
-    category: "infra",
-    tags: ["认证", "登录", "authelia", "SSO"],
-    icon: "🛂",
-    color: "#22d3ee",
-  },
   {
     id: "dashboard",
     name: "部署控制台",
     description: "手动触发项目部署、查看构建历史。",
     url: "https://web.jianghong.site/_webhook/dashboard",
-    category: "infra",
+    category: "tools",
     tags: ["部署", "webhook", "控制台", "CI"],
     icon: "🚀",
     color: "#6366f1",
     badge: { label: "需登录", tone: "amber" },
   },
 
-  // ── 仅内网 ──────────────────────────────────────────────────
-  {
-    id: "mynews",
-    name: "聚闻 · MyNews",
-    description: "自建资讯聚合阅读站，只看自己关心的内容。",
-    url: "http://192.168.0.122:8096",
-    category: "site",
-    tags: ["资讯", "新闻", "聚合", "阅读"],
-    icon: "📰",
-    color: "#8b5cf6",
-    badge: { label: "内网", tone: "amber" },
-  },
-  {
-    id: "gitea",
-    name: "Gitea · 内网 Git",
-    description: "自建 Git 代码托管，push 自动触发部署。",
-    url: "http://192.168.0.122:8930",
-    category: "infra",
-    tags: ["git", "代码", "gitea", "仓库"],
-    icon: "🦊",
-    color: "#22c55e",
-    badge: { label: "内网", tone: "amber" },
-  },
+  // ── 不对外展示（已隐藏） ──────────────────────────────────
+  // 内网应用：mynews (192.168.0.122:8096)、gitea (192.168.0.122:8930)
+  // 敏感服务：Vaultwarden 密码库、Authelia 认证中心
+  // 以上条目从公网门户移除 —— 公网入口不应暴露内部拓扑与敏感系统。
 ];
