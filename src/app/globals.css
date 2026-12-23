@@ -1,0 +1,569 @@
+@import "tailwindcss";
+
+/* ============================================================
+   设计令牌 —— 深色为默认主题，.light 为浅色主题
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --bg: #050609;
+  --fg: #e8eaf2;
+  --muted: #8b90a0;
+  --surface: #0d1017;
+  --surface-2: #151a26;
+  --line: rgba(255, 255, 255, 0.08);
+  --accent: #7c7cf8;
+  --accent-2: #22d3ee;
+  --glow: rgba(124, 124, 248, 0.16);
+  --panel: rgba(13, 16, 23, 0.82);
+  --font-stack: var(--font-geist-sans), "Geist", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.light {
+  color-scheme: light;
+  --bg: #f4f5f9;
+  --fg: #10121a;
+  --muted: #5e6470;
+  --surface: #ffffff;
+  --surface-2: #eef0f6;
+  --line: rgba(16, 18, 26, 0.09);
+  --accent: #5b5bd6;
+  --accent-2: #0891b2;
+  --glow: rgba(91, 91, 214, 0.13);
+  --panel: rgba(255, 255, 255, 0.85);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: var(--font-stack);
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ============================================================
+   基础
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-stack);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   背景层：极光 + 网格 + 噪点 + 暗角
+   ============================================================ */
+.background-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+.light .blob {
+  opacity: 0.35;
+}
+.blob-a {
+  width: 640px;
+  height: 640px;
+  top: -240px;
+  left: -120px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--accent) 38%, transparent),
+    transparent 62%
+  );
+  animation: blob-float 20s ease-in-out infinite;
+}
+.blob-b {
+  width: 560px;
+  height: 560px;
+  top: -140px;
+  right: -160px;
+  background: radial-gradient(
+    circle at 60% 40%,
+    color-mix(in srgb, var(--accent-2) 30%, transparent),
+    transparent 62%
+  );
+  animation: blob-float 26s ease-in-out infinite reverse;
+}
+.blob-c {
+  width: 500px;
+  height: 500px;
+  bottom: -220px;
+  left: 30%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, #f472b6 20%, transparent),
+    transparent 65%
+  );
+  animation: blob-float 32s ease-in-out infinite;
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(
+    ellipse 90% 62% at 50% 0%,
+    black 15%,
+    transparent 78%
+  );
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  filter: blur(0.5px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 40%,
+    transparent 55%,
+    color-mix(in srgb, var(--bg) 80%, transparent) 100%
+  );
+}
+
+/* ============================================================
+   通用小组件
+   ============================================================ */
+.logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 18px -4px var(--glow);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a:hover .logo-mark,
+.group:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: color-mix(in srgb, var(--accent) 70%, var(--fg));
+  white-space: nowrap;
+}
+.chip-ghost {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.mono-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.section-label {
+  padding: 8px 12px 4px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  backdrop-filter: blur(8px);
+}
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  animation: pulse-dot 2.2s ease-out infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-blue {
+  color: #60a5fa;
+  background: color-mix(in srgb, #3b82f6 12%, transparent);
+  border-color: color-mix(in srgb, #3b82f6 30%, transparent);
+}
+.badge-green {
+  color: #4ade80;
+  background: color-mix(in srgb, #22c55e 12%, transparent);
+  border-color: color-mix(in srgb, #22c55e 30%, transparent);
+}
+.badge-amber {
+  color: #fbbf24;
+  background: color-mix(in srgb, #f59e0b 12%, transparent);
+  border-color: color-mix(in srgb, #f59e0b 30%, transparent);
+}
+.badge-pink {
+  color: #f472b6;
+  background: color-mix(in srgb, #ec4b8b 12%, transparent);
+  border-color: color-mix(in srgb, #ec4b8b 30%, transparent);
+}
+.badge-violet {
+  color: #a78bfa;
+  background: color-mix(in srgb, #8b5cf6 12%, transparent);
+  border-color: color-mix(in srgb, #8b5cf6 30%, transparent);
+}
+.badge-red {
+  color: #f87171;
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  border-color: color-mix(in srgb, #ef4444 30%, transparent);
+}
+
+/* ============================================================
+   应用图标（渐变首字母 / emoji / 图片）
+   ============================================================ */
+.glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--app-color) 52%, #ffffff),
+    var(--app-color)
+  );
+  box-shadow: 0 2px 14px -2px
+    color-mix(in srgb, var(--app-color) 62%, transparent);
+}
+.light .glyph {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.glyph-soft {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+/* ============================================================
+   应用卡片
+   ============================================================ */
+.app-card {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.app-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--app-color) 38%, transparent);
+  box-shadow: 0 18px 50px -18px
+    color-mix(in srgb, var(--app-color) 45%, transparent);
+}
+
+.card-grid {
+  padding: 18px 20px 16px;
+}
+.card-list {
+  padding: 12px 16px;
+}
+
+.card-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+/* 首次挂载时的入场动画（按序号交错） */
+.app-card[data-animated="true"] {
+  animation: card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* 跟随鼠标的光斑 */
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    500px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--app-color) 13%, transparent),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* 顶部柔光 */
+.card-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in srgb, var(--app-color) 9%, transparent),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+.app-card:hover .card-glow {
+  opacity: 1;
+}
+
+.favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.app-card:hover .favorite-btn,
+.favorite-btn.on {
+  opacity: 1;
+}
+.favorite-btn:hover {
+  color: #fbbf24;
+  transform: scale(1.15);
+}
+.favorite-btn.on {
+  color: #fbbf24;
+}
+
+/* ============================================================
+   分类胶囊
+   ============================================================ */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  font-size: 12px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.pill .count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ============================================================
+   命令面板
+   ============================================================ */
+.command-palette {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.command-palette.open {
+  opacity: 1;
+}
+
+.palette-panel {
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.command-palette.open .palette-panel {
+  opacity: 1;
+  transform: none;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.palette-item[data-active="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* ============================================================
+   跑马灯
+   ============================================================ */
+.marquee {
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 46s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  gap: 12px;
+  padding-right: 12px;
+}
+.marquee-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  transition: border-color 0.3s ease;
+}
+.marquee-chip:hover {
+  border-color: color-mix(in srgb, var(--app-color) 45%, transparent);
+}
+
+/* ============================================================
+   分割行（收藏置顶提示）
+   ============================================================ */
+.divider-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 2px;
+}
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+/* ============================================================
+   滚动显现
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   动画
+   ============================================================ */
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 var(--glow); }
+  70% { box-shadow: 0 0 0 9px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}

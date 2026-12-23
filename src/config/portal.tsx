@@ -1,0 +1,185 @@
+import type { AppItem, SiteConfig, Category } from "./types";
+
+/**
+ * ──────────────────────────────────────────────────────────────
+ *  门户唯一配置源
+ *  新增 / 修改应用时，只需要编辑本文件，界面会自动跟随变化。
+ * ──────────────────────────────────────────────────────────────
+ */
+
+export const site: SiteConfig = {
+  name: "星枢",
+  codeName: "NEXUS",
+  logo: "✦",
+  description: "配置驱动的应用门户 —— 一个页面，汇聚所有你常用的应用与服务。",
+  hero: {
+    badge: "配置驱动的应用门户",
+    title: "一个页面，汇聚你的整个数字世界",
+    highlight: "整个数字世界",
+    subtitle:
+      "星枢把散落各处的应用、工具与服务收拢进一张优雅的首页。搜索、分类、收藏，一切触手可及。",
+  },
+  footer: {
+    links: [
+      { label: "GitHub", url: "https://github.com" },
+      { label: "文档", url: "https://nextjs.org/docs" },
+      { label: "Next.js", url: "https://nextjs.org" },
+    ],
+    copyright: "星枢 Nexus · 为效率而生",
+  },
+};
+
+export const categories: Category[] = [
+  { id: "dev", name: "开发工具", icon: "code", color: "#38bdf8" },
+  { id: "ai", name: "AI 助手", icon: "sparkles", color: "#a78bfa" },
+  { id: "design", name: "设计创意", icon: "palette", color: "#f24e9e" },
+  { id: "office", name: "办公协同", icon: "briefcase", color: "#34d399" },
+  { id: "data", name: "数据洞察", icon: "chart", color: "#f59e0b" },
+  { id: "devops", name: "运维部署", icon: "server", color: "#22d3ee" },
+  { id: "life", name: "阅读休闲", icon: "globe", color: "#fb7185" },
+];
+
+export const apps: AppItem[] = [
+  {
+    id: "github",
+    name: "GitHub",
+    description: "全球最大代码托管平台，Everything happens here.",
+    url: "https://github.com",
+    category: "dev",
+    tags: ["代码", "协作"],
+    color: "#8b9cf4",
+    featured: true,
+  },
+  {
+    id: "vscode",
+    name: "VS Code",
+    description: "轻量而强大的开源代码编辑器，装满你的生产力扩展。",
+    url: "https://code.visualstudio.com",
+    category: "dev",
+    tags: ["编辑器", "编码"],
+    color: "#38bdf8",
+  },
+  {
+    id: "stackoverflow",
+    name: "Stack Overflow",
+    description: "程序员的问答宇宙，几乎每个 Bug 都有答案。",
+    url: "https://stackoverflow.com",
+    category: "dev",
+    tags: ["问答", "调试"],
+    color: "#f48024",
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    description: "对话式 AI 助手，写作、编程与头脑风暴的全能伙伴。",
+    url: "https://chat.openai.com",
+    category: "ai",
+    tags: ["对话", "生成"],
+    color: "#10a37f",
+    badge: { label: "热门", tone: "green" },
+    featured: true,
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    description: "长文本理解与深度思考能力出众的 AI 协作者。",
+    url: "https://claude.ai",
+    category: "ai",
+    tags: ["对话", "分析"],
+    color: "#d97757",
+    badge: { label: "新", tone: "violet" },
+  },
+  {
+    id: "figma",
+    name: "Figma",
+    description: "协同设计工具，从灵感到交付都在云端完成。",
+    url: "https://figma.com",
+    category: "design",
+    tags: ["设计", "原型"],
+    color: "#f24e1e",
+    featured: true,
+  },
+  {
+    id: "dribbble",
+    name: "Dribbble",
+    description: "全球设计师的作品集社区，灵感永不断电。",
+    url: "https://dribbble.com",
+    category: "design",
+    tags: ["灵感", "作品集"],
+    color: "#ea4c89",
+  },
+  {
+    id: "notion",
+    name: "Notion",
+    description: "All-in-one 工作空间，笔记、任务与知识库融为一体。",
+    url: "https://notion.so",
+    category: "office",
+    tags: ["笔记", "协作"],
+    color: "#d4d4d8",
+  },
+  {
+    id: "feishu",
+    name: "飞书",
+    description: "集成文档、表格与即时通讯的现代化办公套件。",
+    url: "https://www.feishu.cn",
+    category: "office",
+    tags: ["办公", "协作"],
+    color: "#3370ff",
+  },
+  {
+    id: "grafana",
+    name: "Grafana",
+    description: "可视化一切监控数据，让指标开口说话。",
+    url: "https://grafana.com",
+    category: "data",
+    tags: ["监控", "可视化"],
+    color: "#f59e0b",
+    featured: true,
+  },
+  {
+    id: "kaggle",
+    name: "Kaggle",
+    description: "数据科学与机器学习的实践场，亿万数据任你探索。",
+    url: "https://www.kaggle.com",
+    category: "data",
+    tags: ["数据", "ML"],
+    color: "#20beff",
+  },
+  {
+    id: "dockerhub",
+    name: "Docker Hub",
+    description: "全球容器镜像仓库，一次构建随处运行。",
+    url: "https://hub.docker.com",
+    category: "devops",
+    tags: ["容器", "镜像"],
+    color: "#1d63ed",
+  },
+  {
+    id: "vercel",
+    name: "Vercel",
+    description: "为前沿 Web 体验而生的部署平台，Push 即上线。",
+    url: "https://vercel.com",
+    category: "devops",
+    tags: ["部署", "托管"],
+    color: "#b4b4c0",
+    badge: { label: "推荐", tone: "blue" },
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    description: "世界上最大的视频平台，学习与娱乐兼得。",
+    url: "https://youtube.com",
+    category: "life",
+    tags: ["视频", "学习"],
+    color: "#ff4e45",
+  },
+  {
+    id: "zhihu",
+    name: "知乎",
+    description: "有问题，就会有答案。高质量中文问答社区。",
+    url: "https://www.zhihu.com",
+    category: "life",
+    tags: ["问答", "阅读"],
+    color: "#008cff",
+  },
+];
