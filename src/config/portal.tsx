@@ -61,6 +61,18 @@ export const apps: AppItem[] = [
     featured: true,
   },
   {
+    id: "summarizeit",
+    name: "SummarizeIt · 视频精读",
+    description: "粘贴 YouTube / B站链接或导入本地视频，生成带时间戳逐字稿，左右联动阅读并支持中文字幕翻译。",
+    url: "https://web.jianghong.site/app/summarize",
+    category: "tools",
+    tags: ["视频", "字幕", "逐字稿", "翻译", "总结", "youtube", "bilibili"],
+    icon: "🎬",
+    color: "#f43f5e",
+    badge: { label: "NEW", tone: "green" },
+    featured: true,
+  },
+  {
     id: "todotree",
     name: "TodoTree · 树状待办",
     description: "树形结构的任务管理，父子任务与标签一目了然，数据存浏览器本地。",
